@@ -29,4 +29,4 @@ gem "rails", *minimum_version
 gem "net-imap",         ">= 0.6.4.1" # CVE-2026-47242 https://github.com/ruby/net-imap/security/advisories/GHSA-46q3-7gv7-qmgg
 gem "rack",             ">= 2.2.23"  # Numerous CVEs
 gem "thor",             ">= 1.4.0"   # CVE-2025-54314 https://github.com/advisories/GHSA-mqcp-p2hv-vw6x (via railties)
-gem "websocket-driver", ">= 0.8.2"   # CVE-2026-61666 https://github.com/advisories/GHSA-2x63-gw47-w4mm (via actioncable)
+gem "websocket-driver", ">= 0.9.2"   # CVE-2026-144293, CVE-2026-144294 (via actioncable)
