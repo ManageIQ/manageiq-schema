@@ -1,7 +1,8 @@
 class CreateHpcTables < ActiveRecord::Migration[8.0]
   def change
     create_table :hpc_queues do |t|
-      t.references :ems, :type => :bigint, :index => true
+      # The (ems_id, ems_ref) index below already covers lookups by ems_id
+      t.references :ems, :type => :bigint, :index => false
       t.string   :ems_ref
       t.string   :name
       t.boolean  :accepts_jobs, :default => false, :null => false
@@ -15,11 +16,12 @@ class CreateHpcTables < ActiveRecord::Migration[8.0]
 
       t.timestamps
 
-      t.index %i[ems_id ems_ref], :unique => true, :where => "deleted_on IS NULL"
+      t.index %i[ems_id ems_ref]
     end
 
     create_table :hpc_nodes do |t|
-      t.references :ems, :type => :bigint, :index => true
+      # The (ems_id, ems_ref) index below already covers lookups by ems_id
+      t.references :ems, :type => :bigint, :index => false
       t.string   :ems_ref
       t.string   :name
       t.string   :state
@@ -38,7 +40,7 @@ class CreateHpcTables < ActiveRecord::Migration[8.0]
 
       t.timestamps
 
-      t.index %i[ems_id ems_ref], :unique => true, :where => "deleted_on IS NULL"
+      t.index %i[ems_id ems_ref]
       t.index %i[lives_on_id lives_on_type]
     end
 
@@ -53,7 +55,8 @@ class CreateHpcTables < ActiveRecord::Migration[8.0]
     end
 
     create_table :hpc_jobs do |t|
-      t.references :ems,       :type => :bigint, :index => true
+      # The (ems_id, ems_ref) index below already covers lookups by ems_id
+      t.references :ems,       :type => :bigint, :index => false
       t.references :hpc_queue, :type => :bigint, :index => true
       t.string   :ems_ref
       t.string   :name
@@ -77,7 +80,7 @@ class CreateHpcTables < ActiveRecord::Migration[8.0]
 
       t.timestamps
 
-      t.index %i[ems_id ems_ref], :unique => true, :where => "deleted_on IS NULL"
+      t.index %i[ems_id ems_ref]
     end
 
     create_table :hpc_job_nodes do |t|
