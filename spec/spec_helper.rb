@@ -4,6 +4,10 @@ if ENV['CI']
 end
 
 ENV["RAILS_ENV"] ||= 'test'
+
+require "yaml"
+require_relative "support/yaml_alias_load_as_unsafe_load"
+
 require File.expand_path("../dummy/config/environment", __FILE__)
 
 require 'rspec/rails'
